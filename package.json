@@ -1,0 +1,35 @@
+{
+  "name": "cad-file-viewer",
+  "version": "1.0.0",
+  "description": "Fast desktop viewer for STL, 3MF and OBJ files with right-click 'Open with' integration.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build:renderer": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "samples": "node scripts/make-samples.mjs",
+    "test": "node build.mjs && node test/smoke.test.js",
+    "dist": "node build.mjs && electron-builder",
+    "dist:win": "node build.mjs && electron-builder --win",
+    "dist:mac": "node build.mjs && electron-builder --mac",
+    "dist:linux": "node build.mjs && electron-builder --linux"
+  },
+  "author": "CAD File Viewer contributors",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "playwright": "^1.63.0",
+    "three": "^0.187.0"
+  },
+  "productName": "CAD File Viewer",
+  "homepage": "https://github.com/rickkollins/cad-file-viewer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rickkollins/cad-file-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rickkollins/cad-file-viewer/issues"
+  }
+}

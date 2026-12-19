@@ -1,0 +1,77 @@
+appId: com.cadfileviewer.app
+productName: CAD File Viewer
+copyright: Copyright © 2026 CAD File Viewer contributors
+artifactName: CAD-File-Viewer-${version}-${os}-${arch}.${ext}
+
+directories:
+  output: dist
+  buildResources: build
+
+# Three.js is bundled into src/renderer/bundle.js, so no node_modules are shipped.
+files:
+  - package.json
+  - src/main/**
+  - src/renderer/index.html
+  - src/renderer/styles.css
+  - src/renderer/bundle.js
+  - build/icon.png
+
+# ---------------------------------------------------------------- Windows
+# Context-menu entries are written by build/installer.nsh instead of
+# fileAssociations, so the viewer never replaces the user's default app.
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  include: build/installer.nsh
+
+# ---------------------------------------------------------------- macOS
+# Finder lists the app under right-click > Open With for these types.
+mac:
+  icon: build/icon.png
+  category: public.app-category.graphics-design
+  identity: null
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  fileAssociations: &assoc
+    - ext: stl
+      name: STL 3D Model
+      role: Viewer
+      mimeType: model/stl
+    - ext: 3mf
+      name: 3MF 3D Model
+      role: Viewer
+      mimeType: model/3mf
+    - ext: obj
+      name: OBJ 3D Model
+      role: Viewer
+      mimeType: model/obj
+
+# ---------------------------------------------------------------- Linux
+# The .desktop entry's MimeType list puts the app in the file manager's
+# right-click > Open With menu (installed by the .deb package).
+linux:
+  icon: build/icon.png
+  category: Graphics
+  maintainer: CAD File Viewer contributors <noreply@users.noreply.github.com>
+  target: [AppImage, deb]
+  fileAssociations: *assoc
+  mimeTypes:
+    - model/stl
+    - model/x.stl-ascii
+    - model/x.stl-binary
+    - application/sla
+    - model/3mf
+    - application/vnd.ms-3mfdocument
+    - model/obj
+    - application/x-tgif
+  desktop:
+    entry:
+      Keywords: CAD;3D;STL;3MF;OBJ;Viewer;

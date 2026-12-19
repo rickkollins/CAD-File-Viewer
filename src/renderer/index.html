@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>CAD File Viewer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="toolbar">
+    <button id="btn-open" class="primary" title="Open file (Ctrl+O)">Open</button>
+    <span class="sep"></span>
+    <button data-action="fit" title="Fit to view (F)">Fit</button>
+    <div class="group" role="group" aria-label="Views">
+      <button data-action="view-iso" title="Isometric (0)">Iso</button>
+      <button data-action="view-front" title="Front (1)">Front</button>
+      <button data-action="view-top" title="Top (5)">Top</button>
+      <button data-action="view-right" title="Right (4)">Right</button>
+    </div>
+    <span class="sep"></span>
+    <button data-action="wireframe" data-toggle title="Wireframe (W)">Wireframe</button>
+    <button data-action="edges" data-toggle title="Feature edges (E)">Edges</button>
+    <button data-action="grid" data-toggle class="on" title="Grid (G)">Grid</button>
+    <button data-action="projection" data-toggle title="Orthographic camera (P)">Ortho</button>
+    <button data-action="zup" data-toggle title="Treat the file's Z axis as up">Z-up</button>
+    <span class="sep"></span>
+    <label class="color" title="Model color">Color <input id="color" type="color" value="#8fb3d9" /></label>
+    <span class="spacer"></span>
+    <button data-action="screenshot" title="Save screenshot (Ctrl+S)">Screenshot</button>
+  </header>
+
+  <main id="viewport">
+    <canvas id="canvas"></canvas>
+    <div id="empty" class="overlay">
+      <div class="drop">
+        <h1>CAD File Viewer</h1>
+        <p>Drop an <b>STL</b>, <b>3MF</b> or <b>OBJ</b> file here, or right-click a file and choose <b>Open with CAD File Viewer</b>.</p>
+        <button id="btn-open-2" class="primary">Open a file…</button>
+      </div>
+    </div>
+    <div id="loading" class="overlay hidden"><div class="spinner"></div><span id="loading-text">Loading…</span></div>
+    <aside id="info" class="hidden">
+      <h2 id="info-name"></h2>
+      <dl>
+        <dt>Format</dt><dd id="info-format"></dd>
+        <dt>File size</dt><dd id="info-size"></dd>
+        <dt>Objects</dt><dd id="info-objects"></dd>
+        <dt>Triangles</dt><dd id="info-tris"></dd>
+        <dt>Vertices</dt><dd id="info-verts"></dd>
+        <dt>Size X</dt><dd id="info-x"></dd>
+        <dt>Size Y</dt><dd id="info-y"></dd>
+        <dt>Size Z</dt><dd id="info-z"></dd>
+        <dt>Surface area</dt><dd id="info-area"></dd>
+        <dt>Volume</dt><dd id="info-volume"></dd>
+      </dl>
+      <p class="hint">Units come from the file (STL and OBJ have none, so millimetres are assumed).</p>
+    </aside>
+    <div id="hint" class="hidden">Left-drag: rotate · Right-drag: pan · Wheel: zoom · Double-click: focus point</div>
+  </main>
+  <script src="bundle.js"></script>
+</body>
+</html>
