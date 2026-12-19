@@ -63,11 +63,7 @@ electron-builder.yml    Packaging and macOS/Linux file associations
 samples/                Small test models (regenerate with npm run samples)
 ```
 
-To publish a release, push a version tag; GitHub Actions builds every platform and attaches the installers:
-
-```bash
-git tag v1.0.0 && git push origin v1.0.0
-```
+Every push to `main` builds all platforms and publishes (or updates) the GitHub release named after the `version` in `package.json`. To make a new release, bump that version.
 
 ## License
 
